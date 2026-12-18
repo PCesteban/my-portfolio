@@ -1,65 +1,72 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { routes, protectedRoutes } from "@/resources";
-import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
 import NotFound from "@/app/not-found";
+import { protectedRoutes, routes } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
+import { Button, Column, Heading, Input, Row, Spinner } from "@once-ui-system/core";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 interface RouteGuardProps {
   children: React.ReactNode;
 }
 
+// src/proxy.ts rewrites a protected page to /locked for visitors without
+// access, so that is the pathname the server renders with.
+const LOCKED_PATH = "/locked";
+
+function isRouteEnabled(pathname: string | null): boolean {
+  if (!pathname) return false;
+  if (pathname === LOCKED_PATH) return true;
+
+  if (pathname in routes) {
+    return routes[pathname as keyof typeof routes];
+  }
+
+  const dynamicRoutes = ["/blog", "/projects"] as const;
+  for (const route of dynamicRoutes) {
+    if (pathname.startsWith(route) && routes[route]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-  const [isPasswordRequired, setIsPasswordRequired] = useState(false);
+  const router = useRouter();
+  // Both are known from the path alone, so public pages render their content
+  // on the server (crawlers and first paint see it); only a protected page
+  // waits for the access check.
+  const routeEnabled = isRouteEnabled(pathname);
+  const isPasswordRequired =
+    pathname === LOCKED_PATH || (pathname !== null && isProtectedPath(pathname, protectedRoutes));
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isPasswordRequired);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-check access on every navigation, even between two protected pages.
   useEffect(() => {
-    const performChecks = async () => {
-      setLoading(true);
-      setIsRouteEnabled(false);
-      setIsPasswordRequired(false);
-      setIsAuthenticated(false);
-
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
-
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
-
-        const dynamicRoutes = ["/blog", "/work"] as const;
-        for (const route of dynamicRoutes) {
-          if (pathname?.startsWith(route) && routes[route]) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
-      setIsRouteEnabled(routeEnabled);
-
-      if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
-        setIsPasswordRequired(true);
-
-        const response = await fetch("/api/check-auth");
-        if (response.ok) {
-          setIsAuthenticated(true);
-        }
-      }
-
+    if (!isPasswordRequired) {
       setLoading(false);
-    };
+      return;
+    }
 
-    performChecks();
-  }, [pathname]);
+    let cancelled = false;
+    setLoading(true);
+    setIsAuthenticated(false);
+    fetch("/api/check-auth").then((response) => {
+      if (cancelled) return;
+      setIsAuthenticated(response.ok);
+      setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname, isPasswordRequired]);
 
   const handlePasswordSubmit = async () => {
     const response = await fetch("/api/authenticate", {
@@ -71,6 +78,11 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     if (response.ok) {
       setIsAuthenticated(true);
       setError(undefined);
+      // The server rendered this page without its content; render it again
+      // now that the access cookie is set.
+      router.refresh();
+    } else if (response.status === 429) {
+      setError("Too many attempts, try again later");
     } else {
       setError("Incorrect password");
     }
@@ -78,31 +90,34 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
 
   if (loading) {
     return (
-      <Flex fillWidth paddingY="128" horizontal="center">
+      <Row fillWidth paddingY="128" horizontal="center">
         <Spinner />
-      </Flex>
+      </Row>
     );
   }
 
-  if (!isRouteEnabled) {
+  if (!routeEnabled) {
     return <NotFound />;
   }
 
   if (isPasswordRequired && !isAuthenticated) {
     return (
-      <Column paddingY="128" maxWidth={24} gap="24" center>
+      <Column paddingY="128" maxWidth="24rem" gap="24" horizontal="center">
         <Heading align="center" wrap="balance">
           This page is password protected
         </Heading>
         <Column fillWidth gap="8" horizontal="center">
-          <PasswordInput
+          <Input
             id="password"
+            type="password"
             label="Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
             errorMessage={error}
           />
-          <Button onClick={handlePasswordSubmit}>Submit</Button>
+          <Button fillWidth onClick={handlePasswordSubmit}>
+            Submit
+          </Button>
         </Column>
       </Column>
     );

@@ -1,9 +1,22 @@
+import { baseURL, blog, person, protectedRoutes } from "@/resources";
+import { isProtectedPath } from "@/utils/protectedPath";
+import { isRouteEnabled } from "@/utils/routes";
 import { getPosts } from "@/utils/utils";
-import { baseURL, blog, person } from "@/resources";
 import { NextResponse } from "next/server";
 
+// Built once with the site, like the posts it lists.
+export const dynamic = "force-static";
+
 export async function GET() {
-  const posts = getPosts(["src", "app", "blog", "posts"]);
+  // No feed while the blog is switched off in `routes`.
+  if (!isRouteEnabled("/blog") || isProtectedPath(blog.path, protectedRoutes)) {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
+  // Password-protected posts stay out: their titles and summaries are part of what is locked.
+  const posts = getPosts(["src", "app", "blog", "posts"]).filter(
+    (post) => !isProtectedPath(`${blog.path}/${post.slug}`, protectedRoutes),
+  );
 
   // Sort posts by date (newest first)
   const sortedPosts = posts.sort((a, b) => {
@@ -17,7 +30,7 @@ export async function GET() {
     <title>${blog.title}</title>
     <link>${baseURL}/blog</link>
     <description>${blog.description}</description>
-    <language>en</language>
+    <language>${person.locale ?? "en"}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${baseURL}/api/rss" rel="self" type="application/rss+xml" />
     <managingEditor>${person.email || "noreply@example.com"} (${person.name})</managingEditor>

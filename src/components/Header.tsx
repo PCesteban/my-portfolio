@@ -1,12 +1,26 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, blog, work, publications, activities, music, gallery } from "@/resources";
+import {
+  routes,
+  display,
+  person,
+  blog,
+  work,
+  publications,
+  activities,
+  music,
+  gallery,
+} from "@/resources";
+import type { IconName } from "@/resources/icons";
+import type { SearchEntry } from "@/utils/searchIndex";
+import { CommandPalette } from "./search";
 import { ThemeToggle } from "./ThemeToggle";
+import { useChromeVisibility } from "./useChromeVisibility";
 import styles from "./Header.module.scss";
 
 type TimeDisplayProps = {
@@ -42,13 +56,38 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
 
 export default TimeDisplay;
 
-export const Header = () => {
+// Pages in the menu, in order. A page shows when its route is enabled in
+// src/resources/once-ui.config.ts; add a page here to give it a menu item.
+const navItems: { href: keyof typeof routes; icon: IconName; label: string }[] = [
+  { href: "/projects", icon: "rocket", label: work.label },
+  { href: "/blog", icon: "book", label: blog.label },
+  { href: "/publications", icon: "document", label: publications.label },
+  { href: "/activities", icon: "globe", label: activities.label },
+  { href: "/music", icon: "music", label: music.label },
+  { href: "/gallery", icon: "camera", label: gallery.label },
+];
+
+type HeaderProps = {
+  /** Posts and projects for the command palette. Leave it out to hide the palette. */
+  searchEntries?: SearchEntry[];
+};
+
+export const Header = ({ searchEntries }: HeaderProps) => {
   const pathname = usePathname() ?? "";
+  useChromeVisibility(display.hideHeaderOnScroll);
 
   return (
     <>
-      <Fade s={{ hide: true }} fillWidth position="fixed" height="80" zIndex={9} />
       <Fade
+        className={styles.fade}
+        s={{ hide: true }}
+        fillWidth
+        position="fixed"
+        height="80"
+        zIndex={9}
+      />
+      <Fade
+        className={styles.fade}
         hide
         s={{ hide: false }}
         fillWidth
@@ -87,121 +126,41 @@ export const Header = () => {
           >
             <Row gap="4" vertical="center" textVariant="body-default-s" suppressHydrationWarning>
               {routes["/"] && (
-                <ToggleButton prefixIcon="home" href="/" selected={pathname === "/"} />
+                <ToggleButton
+                  prefixIcon="home"
+                  href="/"
+                  aria-label="Home"
+                  selected={pathname === "/"}
+                />
               )}
               <Line background="neutral-alpha-medium" vert maxHeight="24" />
-              {routes["/projects"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="rocket"
-                      href="/projects"
-                      label={work.label}
-                      selected={pathname.startsWith("/projects")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="rocket"
-                      href="/projects"
-                      selected={pathname.startsWith("/projects")}
-                    />
-                  </Row>
-                </>
+              {navItems.map(
+                (item) =>
+                  routes[item.href] && (
+                    <Fragment key={item.href}>
+                      <Row s={{ hide: true }}>
+                        <ToggleButton
+                          prefixIcon={item.icon}
+                          href={item.href}
+                          label={item.label}
+                          selected={pathname.startsWith(item.href)}
+                        />
+                      </Row>
+                      <Row hide s={{ hide: false }}>
+                        <ToggleButton
+                          prefixIcon={item.icon}
+                          href={item.href}
+                          aria-label={item.label}
+                          selected={pathname.startsWith(item.href)}
+                        />
+                      </Row>
+                    </Fragment>
+                  ),
               )}
-              {routes["/blog"] && (
+              {searchEntries && (
                 <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href="/blog"
-                      label={blog.label}
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="book"
-                      href="/blog"
-                      selected={pathname.startsWith("/blog")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/publications"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="document"
-                      href="/publications"
-                      label={publications.label}
-                      selected={pathname.startsWith("/publications")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="document"
-                      href="/publications"
-                      selected={pathname.startsWith("/publications")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/activities"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="globe"
-                      href="/activities"
-                      label={activities.label}
-                      selected={pathname.startsWith("/activities")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="globe"
-                      href="/activities"
-                      selected={pathname.startsWith("/activities")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/music"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="music"
-                      href="/music"
-                      label={music.label}
-                      selected={pathname.startsWith("/music")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="music"
-                      href="/music"
-                      selected={pathname.startsWith("/music")}
-                    />
-                  </Row>
-                </>
-              )}
-              {routes["/gallery"] && (
-                <>
-                  <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="camera"
-                      href="/gallery"
-                      label={gallery.label}
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
-                  <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="camera"
-                      href="/gallery"
-                      selected={pathname.startsWith("/gallery")}
-                    />
-                  </Row>
+                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
+                  <CommandPalette entries={searchEntries} />
                 </>
               )}
               {display.themeSwitcher && (

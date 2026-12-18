@@ -1,6 +1,7 @@
 import { IconType } from "react-icons";
 
 import {
+  HiArrowUp,
   HiArrowUpRight,
   HiOutlineLink,
   HiArrowTopRightOnSquare,
@@ -12,6 +13,9 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
+  HiOutlineRss,
+  HiSparkles,
+  HiHeart,
 } from "react-icons/hi2";
 
 import {
@@ -20,6 +24,7 @@ import {
   PiGridFourDuotone,
   PiBookBookmarkDuotone,
   PiImageDuotone,
+  PiPaletteDuotone,
   PiCameraDuotone,
   PiMusicNoteDuotone,
 } from "react-icons/pi";
@@ -32,11 +37,27 @@ import {
   SiGooglescholar,
 } from "react-icons/si";
 
-import { FaDiscord, FaGithub, FaLinkedin, FaX, FaThreads, FaInstagram, FaXTwitter, FaFacebook, FaPinterest, FaWhatsapp, FaReddit, FaTelegram, } from "react-icons/fa6";
+import {
+  FaDiscord,
+  FaGithub,
+  FaLinkedin,
+  FaX,
+  FaThreads,
+  FaInstagram,
+  FaXTwitter,
+  FaFacebook,
+  FaPinterest,
+  FaWhatsapp,
+  FaReddit,
+  FaTelegram,
+} from "react-icons/fa6";
 
-export const iconLibrary: Record<string, IconType> = {
+export const iconLibrary = {
+  arrowUp: HiArrowUp,
   arrowUpRight: HiArrowUpRight,
   arrowRight: HiArrowRight,
+  sparkle: HiSparkles,
+  palette: PiPaletteDuotone,
   email: HiEnvelope,
   globe: HiOutlineGlobeAsiaAustralia,
   person: PiUserCircleDuotone,
@@ -57,6 +78,8 @@ export const iconLibrary: Record<string, IconType> = {
   arrowUpRightFromSquare: HiArrowTopRightOnSquare,
   document: HiOutlineDocument,
   rocket: HiOutlineRocketLaunch,
+  rss: HiOutlineRss,
+  heartFilled: HiHeart,
   javascript: SiJavascript,
   nextjs: SiNextdotjs,
   supabase: SiSupabase,
@@ -70,7 +93,13 @@ export const iconLibrary: Record<string, IconType> = {
   scholar: SiGooglescholar,
   camera: PiCameraDuotone,
   music: PiMusicNoteDuotone,
-};
+} satisfies Record<string, IconType>;
 
 export type IconLibrary = typeof iconLibrary;
 export type IconName = keyof IconLibrary;
+
+// Registers the names above with Once UI, so `<Icon name>` and every `icon`
+// prop accept them and a typo is a type error.
+declare module "@once-ui-system/core" {
+  interface IconLibraryOverrides extends Record<IconName, true> {}
+}

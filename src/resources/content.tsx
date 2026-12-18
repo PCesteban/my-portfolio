@@ -1,4 +1,19 @@
-import { About, Activities, Blog, Gallery, Home, Music, Newsletter, Person, Publications, Social, Work } from "@/types";
+import {
+  About,
+  Activities,
+  BackToTop,
+  Blog,
+  Footer,
+  Gallery,
+  Home,
+  Music,
+  Newsletter,
+  Person,
+  Publications,
+  Search,
+  Social,
+  Work,
+} from "@/types";
 import { Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -10,12 +25,35 @@ const person: Person = {
   email: "estebanpc@duck.com",
   location: "Europe/Paris",
   languages: ["Spanish (Native)", "English (C1)", "French (A2)"],
+  locale: "en",
 };
 
 const newsletter: Newsletter = {
   display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: <>Updates on quantum computing and machine learning research</>,
+};
+
+// The floating button that scrolls back up (features.backToTop in once-ui.config.ts)
+const backToTop: BackToTop = {
+  label: "Back to top",
+};
+
+// Labels of the ⌘K command palette (features.search in once-ui.config.ts). Pages, posts and
+// projects use their own labels and titles.
+const search: Search = {
+  label: "Search",
+  sections: {
+    pages: "Pages",
+    actions: "Actions",
+    links: "Links",
+  },
+  actions: {
+    theme: "Switch light or dark theme",
+    copyEmail: "Copy email address",
+    emailCopied: "Email address copied.",
+    rss: "RSS feed",
+  },
 };
 
 const social: Social = [
@@ -45,6 +83,14 @@ const social: Social = [
   },
 ];
 
+const footer: Footer = {
+  variant: "minimal", // minimal | columns
+  localTime: false,
+  pages: { display: true, title: "Pages" },
+  connect: { display: true, title: "Connect" },
+  columns: [],
+};
+
 const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
@@ -59,9 +105,34 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Esteban, a Quantum Algorithm Engineer at <Text as="span" size="xl" weight="strong">IQM</Text> focused on quantum machine learning and its applications in real world and foundational Physics problems.
+      I'm Esteban, a Quantum Algorithm Engineer at{" "}
+      <Text as="span" className="font-xl" weight="strong">
+        IQM
+      </Text>{" "}
+      focused on quantum machine learning and its applications in real world and foundational
+      Physics problems.
     </>
   ),
+  ticker: [
+    "Quantum machine learning",
+    "Quantum kernel methods",
+    "Quantum learning theory",
+    "Mathematical physics",
+    "Neuromorphic computing",
+  ],
+  contact: {
+    title: "Get in touch",
+    description: "Open to research collaborations and conversations around quantum computing.",
+    links: ["Email", "LinkedIn", "GitHub"],
+  },
+  galleryMarquee: {
+    title: "Gallery",
+    linkLabel: "All photos",
+  },
+  featuredPosts: {
+    title: "Writing",
+    linkLabel: "All posts",
+  },
 };
 
 const about: About = {
@@ -86,10 +157,10 @@ const about: About = {
     description: (
       <>
         Esteban is a quantum algorithm engineer with a background in applying quantum computing
-        techniques to cybersecurity and natural language processing. His earlier research focused on developing
-        quantum algorithms for intrusion detection, DDoS attack classification, and NLP tasks. More recently,
-        his interests have shifted toward deeper questions in quantum learning theory, foundational physics problems,
-        and quantum neuromorphic computing.
+        techniques to cybersecurity and natural language processing. His earlier research focused on
+        developing quantum algorithms for intrusion detection, DDoS attack classification, and NLP
+        tasks. More recently, his interests have shifted toward deeper questions in quantum learning
+        theory, foundational physics problems, and quantum neuromorphic computing.
       </>
     ),
   },
@@ -161,11 +232,7 @@ const about: About = {
         description: (
           <>Experienced with quantum algorithms, variational circuits, and quantum machine learning frameworks.</>
         ),
-        tags: [
-          { name: "Qiskit" },
-          { name: "Pennylane" },
-          { name: "Cirq" },
-        ],
+        tags: [{ name: "Qiskit" }, { name: "Pennylane" }, { name: "Cirq" }],
         images: [],
       },
       {
@@ -183,9 +250,7 @@ const about: About = {
       },
       {
         title: "DevOps & Cloud",
-        description: (
-          <>Infrastructure automation, CI/CD, and cloud platform management.</>
-        ),
+        description: <>Infrastructure automation, CI/CD, and cloud platform management.</>,
         tags: [
           { name: "Docker" },
           { name: "Kubernetes" },
@@ -201,8 +266,41 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Blog – Esteban Payares",
+  title: `Blog – ${person.name}`,
   description: `Thoughts on quantum computing, machine learning, and research`,
+  mobileToc: {
+    title: "On this page",
+  },
+  resumeReading: {
+    prompt: "Pick up where you left off?",
+    action: "Continue",
+  },
+  quoteShare: {
+    toolbar: "Share quote",
+    shareOn: (platform) => `Share quote on ${platform}`,
+    copy: "Copy quote",
+    copied: "Quote copied to clipboard",
+    copyFailed: "Couldn't copy the quote",
+    hint: "Quote selected. Press Tab to share it.",
+  },
+  tagFilter: {
+    all: "All",
+    label: "Filter posts by topic",
+    results: (count, tag) => `${count} ${count === 1 ? "post" : "posts"} about ${tag}`,
+  },
+  postMeta: {
+    updated: "Updated",
+    readingTime: (minutes) => `${minutes} min read`,
+  },
+  viewCounts: {
+    reads: (formatted, count) => `${formatted} ${count === 1 ? "read" : "reads"}`,
+  },
+  likes: {
+    label: (count, kind) => `Like this ${kind}, ${count} ${count === 1 ? "like" : "likes"}`,
+  },
+  imageZoom: {
+    open: (alt) => (alt ? `View larger: ${alt}` : "View image larger"),
+  },
 };
 
 const work: Work = {
@@ -210,6 +308,15 @@ const work: Work = {
   label: "Projects",
   title: `Projects – ${person.name}`,
   description: `Research and development projects by ${person.name}`,
+  relatedWriting: {
+    title: "Related writing",
+    fromProject: "From the project",
+  },
+  projectNavigation: {
+    label: "More projects",
+    previous: "Previous project",
+    next: "Next project",
+  },
 };
 
 const gallery: Gallery = {
@@ -217,6 +324,22 @@ const gallery: Gallery = {
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
+  copyrightNotice: (year) => `© ${year} ${person.name}`,
+  viewer: {
+    display: true,
+    deepLink: true,
+    optimizeImages: true,
+    labels: {
+      dialog: "Photo viewer",
+      open: (alt) => `View ${alt}`,
+      close: "Close photo viewer",
+      previous: "Previous photo",
+      next: "Next photo",
+      counter: (current, total) => `Photo ${current} of ${total}`,
+      error: "Couldn't load this photo",
+      retry: "Try again",
+    },
+  },
   images: [
     { src: "/images/gallery/photo-01.jpeg", alt: "Photo 1", orientation: "vertical" },
     { src: "/images/gallery/photo-02.jpeg", alt: "Photo 2", orientation: "vertical" },
@@ -306,7 +429,8 @@ const activities: Activities = {
     items: [
       {
         title: "Create a PyTorch simulator (Pull request #1360)",
-        description: "Creation of a quantum simulator to allow all quantum operations and measurements to be performed within the PyTorch workflow.",
+        description:
+          "Creation of a quantum simulator to allow all quantum operations and measurements to be performed within the PyTorch workflow.",
         year: "2021",
         link: "https://github.com/PennyLaneAI/pennylane/pull/1360",
       },
@@ -329,10 +453,22 @@ const activities: Activities = {
     display: true,
     title: "Certifications",
     items: [
-      { name: "Quantum Excellence at Qiskit Global Summer School on Quantum Machine Learning", issuer: "IBM", year: "2021" },
+      {
+        name: "Quantum Excellence at Qiskit Global Summer School on Quantum Machine Learning",
+        issuer: "IBM",
+        year: "2021",
+      },
       { name: "Introduction to Quantum Computing", issuer: "The Coding School", year: "2021" },
-      { name: "Applied Data Science with Python (Specialization)", issuer: "Coursera", year: "2020" },
-      { name: "Open Source Software Development, Linux and Git (Specialization)", issuer: "Coursera", year: "2020" },
+      {
+        name: "Applied Data Science with Python (Specialization)",
+        issuer: "Coursera",
+        year: "2020",
+      },
+      {
+        name: "Open Source Software Development, Linux and Git (Specialization)",
+        issuer: "Coursera",
+        year: "2020",
+      },
     ],
   },
   extracurriculars: {
@@ -342,4 +478,19 @@ const activities: Activities = {
   },
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery, publications, music, activities };
+export {
+  person,
+  social,
+  newsletter,
+  backToTop,
+  search,
+  footer,
+  home,
+  about,
+  blog,
+  work,
+  gallery,
+  publications,
+  music,
+  activities,
+};

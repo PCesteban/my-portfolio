@@ -12,23 +12,31 @@ import {
   Schema,
   Row,
 } from "@once-ui-system/core";
+import { notFound } from "next/navigation";
 import { baseURL, home, about, person, social } from "@/resources";
+import { isRouteEnabled } from "@/utils/routes";
+import { canonicalAlternates } from "@/utils/seo";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
-import { Mailchimp } from "@/components";
+import { Newsletter } from "@/components";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: home.title,
     description: home.description,
     baseURL: baseURL,
     path: home.path,
+    alternates: canonicalAlternates(home.path),
     image: home.image,
   });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default function Home() {
+  if (!isRouteEnabled("/")) notFound();
+
   const structure = [
     {
       title: about.intro.title,
@@ -134,7 +142,9 @@ export default function Home() {
                   backdropFilter: "blur(var(--static-space-1))",
                 }}
               >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
+                <Row paddingLeft="12">
+                  <Icon name="calendar" onBackground="brand-weak" />
+                </Row>
                 <Row paddingX="8">Schedule a call</Row>
                 <IconButton
                   href={about.calendar.link}
@@ -339,7 +349,7 @@ export default function Home() {
           )}
         </Column>
       </Row>
-      <Mailchimp />
+      <Newsletter />
     </Column>
   );
 }
