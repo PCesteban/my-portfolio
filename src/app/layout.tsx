@@ -67,6 +67,8 @@ function themeInitExtras() {
   }
 
   // With the aesthetic switcher on, restore the visitor's last pick.
+  // When it is off, clear any style keys left over from an earlier preview so
+  // Once UI's ThemeInit/ThemeProvider cannot override the configured aesthetic.
   if (display.aestheticSwitcher) {
     parts.push(`const saved = localStorage.getItem('data-aesthetic');
     const styles = ${JSON.stringify(aestheticAttributes())};
@@ -76,6 +78,24 @@ function themeInitExtras() {
         root.setAttribute('data-' + key, value);
       });
     }`);
+  } else {
+    const configuredStyle = {
+      brand: style.brand,
+      accent: style.accent,
+      neutral: style.neutral,
+      solid: style.solid,
+      "solid-style": style.solidStyle,
+      border: style.border,
+      surface: style.surface,
+      transition: style.transition,
+      scaling: style.scaling,
+    };
+    parts.push(`localStorage.removeItem('data-aesthetic');
+    const configured = ${JSON.stringify(configuredStyle)};
+    Object.entries(configured).forEach(([key, value]) => {
+      localStorage.removeItem('data-' + key);
+      root.setAttribute('data-' + key, value);
+    });`);
   }
 
   if (!parts.length) return null;
