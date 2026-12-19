@@ -52,11 +52,11 @@ export default function GalleryView({ dimensions = {} }: { dimensions?: ImageDim
 
   return (
     <>
-      <Grid ref={gridRef} masonry columns={2} s={{ columns: 1 }}>
+      <Grid ref={gridRef} masonry columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="12">
         {gallery.images.map((image, index) => {
           const shared = {
             priority: index < 10,
-            sizes: "(max-width: 560px) 100vw, 50vw",
+            sizes: "(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 33vw",
             radius: "m" as const,
             aspectRatio: aspectRatioOf(image, dimensions[image.src]),
             src: image.src,

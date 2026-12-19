@@ -5,8 +5,8 @@ import { Column, Media, Row, Scroller } from "@once-ui-system/core";
 import { SectionHeader } from "./SectionHeader";
 
 // Every photo in the strip is this tall; its width follows its proportions
-const HEIGHT_REM = 13.5;
-const HEIGHT_REM_S = 9;
+const HEIGHT_REM = 11.5;
+const HEIGHT_REM_S = 8;
 // For a photo whose size can't be read (a remote image, say) and that sets no orientation
 const FALLBACK_RATIO = 4 / 3;
 
@@ -40,7 +40,7 @@ export async function GalleryMarquee({ count = 8 }: GalleryMarqueeProps) {
         title={home.galleryMarquee?.title ?? gallery.label}
         link={{ href: gallery.path, label: home.galleryMarquee?.linkLabel ?? "All photos" }}
       />
-      <Scroller auto={{ speed: "slow", hover: "slow", gap: 16 }} fillWidth>
+      <Scroller auto={{ speed: 0.2, hover: "pause", gap: 16 }} fillWidth>
         <Row gap="16" vertical="center">
           {images.map((image) => {
             const ratio = ratioOf(image, dimensions[image.src]);

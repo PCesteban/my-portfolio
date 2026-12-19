@@ -4,7 +4,7 @@ import { galleryIsPublic, galleryStructuredData, jsonLd } from "@/utils/galleryS
 import { getImageDimensions } from "@/utils/imageDimensions";
 import { isRouteEnabled } from "@/utils/routes";
 import { canonicalAlternates } from "@/utils/seo";
-import { Column, Heading, Icon, Meta, Row, Schema, Text } from "@once-ui-system/core";
+import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata() {
@@ -29,7 +29,7 @@ export default async function Gallery() {
   const dimensions = await getImageDimensions(gallery.images.map((image) => image.src));
 
   return (
-    <Column maxWidth="l" paddingY="l" gap="xl">
+    <Column maxWidth="l" paddingY="12" gap="32">
       {structuredData && (
         <script
           type="application/ld+json"
@@ -50,15 +50,12 @@ export default async function Gallery() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column horizontal="center" gap="m">
-        <Row gap="m" vertical="center">
-          <Icon name="camera" size="l" onBackground="brand-weak" />
-          <Heading variant="display-strong-l" align="center">
-            {gallery.label}
-          </Heading>
-        </Row>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
-          A collection of moments captured through my lens
+      <Column gap="8" paddingTop="24">
+        <Heading as="h1" textVariant="display-strong-s">
+          {gallery.label}
+        </Heading>
+        <Text textVariant="body-default-l" onBackground="neutral-weak">
+          Memories from my point of view
         </Text>
       </Column>
       <GalleryView dimensions={dimensions} />
