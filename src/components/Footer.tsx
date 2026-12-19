@@ -43,6 +43,60 @@ function linkColumns(): FooterColumn[] {
 function FooterColumns() {
   const columns = linkColumns();
   const city = cityFromTimeZone(person.location);
+
+  if (columns.length <= 1) {
+    return (
+      <Column
+        maxWidth="m"
+        paddingX="16"
+        paddingTop="40"
+        paddingBottom="32"
+        gap="20"
+        borderTop
+        horizontal="center"
+        align="center"
+        s={{ paddingTop: "32" }}
+      >
+        <Column gap="4" horizontal="center" align="center">
+          <Text textVariant="heading-strong-l" onBackground="neutral-strong">
+            {person.name}
+          </Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
+            {person.role}
+          </Text>
+        </Column>
+        {footer.localTime && (
+          <Row
+            gap="8"
+            vertical="center"
+            horizontal="center"
+            textVariant="label-default-s"
+            onBackground="neutral-weak"
+          >
+            <Icon name="globe" size="xs" aria-hidden />
+            {city && <Text>{city}</Text>}
+            <Text onBackground="neutral-strong" suppressHydrationWarning>
+              <TimeDisplay timeZone={person.location} />
+            </Text>
+          </Row>
+        )}
+        {columns.length === 1 && (
+          <Column gap="8" horizontal="center" align="center">
+            <Row as="ul" wrap gap="20" horizontal="center" vertical="center">
+              {columns[0].links.map((link) => (
+                <Row as="li" key={link.href} textVariant="body-default-s">
+                  <SmartLink href={link.href} unstyled className={styles.link}>
+                    {link.label}
+                  </SmartLink>
+                </Row>
+              ))}
+            </Row>
+          </Column>
+        )}
+      </Column>
+    );
+  }
+
   const gridColumns = Math.min(Math.max(columns.length, 1), 4) as 1 | 2 | 3 | 4;
 
   return (
@@ -126,7 +180,7 @@ export const Footer = () => {
         paddingY="8"
         paddingX="16"
         gap="16"
-        horizontal="between"
+        horizontal={columns ? "center" : "between"}
         vertical="center"
         s={{
           direction: "column",

@@ -43,6 +43,8 @@ export type HomeSection =
   /** `range` picks projects by position, newest first: [1, 1] is the newest only. */
   | { type: "work"; variant: WorkVariant; range?: [number, number?] }
   | { type: "posts"; variant: PostsVariant; range?: [number, number?] }
+  /** A list of publications from `publications.items` (content.tsx). */
+  | { type: "publications"; limit?: number }
   /** Photos from `gallery.images` (content.tsx). `count` caps how many, in gallery order. */
   | { type: "gallery"; variant: GalleryVariant; count?: number }
   /** A call to get in touch, from `home.contact` and your `social` links (content.tsx). */

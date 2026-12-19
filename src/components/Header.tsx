@@ -9,6 +9,7 @@ import {
   routes,
   display,
   person,
+  about,
   blog,
   work,
   publications,
@@ -59,6 +60,7 @@ export default TimeDisplay;
 // Pages in the menu, in order. A page shows when its route is enabled in
 // src/resources/once-ui.config.ts; add a page here to give it a menu item.
 const navItems: { href: keyof typeof routes; icon: IconName; label: string }[] = [
+  { href: "/about", icon: "person", label: about.label },
   { href: "/projects", icon: "rocket", label: work.label },
   { href: "/blog", icon: "book", label: blog.label },
   { href: "/publications", icon: "document", label: publications.label },

@@ -8,7 +8,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, link }: SectionHeaderProps) {
   return (
     <Row fillWidth vertical="end" horizontal="between" gap="16" paddingBottom="8">
-      <Heading as="h2" textVariant="display-strong-xs">
+      <Heading as="h2" textVariant="heading-strong-l">
         {title}
       </Heading>
       {link && (

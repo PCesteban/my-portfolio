@@ -14,6 +14,7 @@ import { HeroTerminal } from "./HeroTerminal";
 import { PostsFeatured } from "./PostsFeatured";
 import { PostsGrid } from "./PostsGrid";
 import { PostsList } from "./PostsList";
+import { PublicationsList } from "./PublicationsList";
 import { Ticker } from "./Ticker";
 import { WorkBento } from "./WorkBento";
 import { WorkIndex } from "./WorkIndex";
@@ -35,6 +36,8 @@ function Section({ section }: { section: HomeSection }) {
       if (section.variant === "list") return <PostsList range={section.range} />;
       if (section.variant === "featured") return <PostsFeatured range={section.range} />;
       return <PostsGrid range={section.range} />;
+    case "publications":
+      return <PublicationsList limit={section.limit} />;
     case "gallery":
       return <GalleryMarquee count={section.count} />;
     case "contact":
@@ -50,6 +53,7 @@ function Section({ section }: { section: HomeSection }) {
 function linksToEnabledRoute(section: HomeSection) {
   if (section.type === "work") return isRouteEnabled("/projects");
   if (section.type === "posts") return isRouteEnabled("/blog");
+  if (section.type === "publications") return isRouteEnabled("/publications");
   if (section.type === "gallery") return galleryIsPublic();
   return true;
 }

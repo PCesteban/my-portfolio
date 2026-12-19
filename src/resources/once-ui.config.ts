@@ -18,11 +18,11 @@ import { aesthetics, type AestheticName } from "./aesthetics";
 import { aiSearchBots, aiTrainingBots } from "./aiCrawlers";
 
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://estebanpayares.com";
+const baseURL: string = "https://esteban-payares.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
-  "/about": false,
+  "/about": true,
   "/projects": true,
   "/blog": true,
   "/publications": true,
@@ -36,7 +36,7 @@ const display: DisplayConfig = {
   time: false,
   themeSwitcher: true,
   // Shows a picker that lets visitors try every aesthetic. Enabled temporarily to preview all 5 aesthetics.
-  aestheticSwitcher: true,
+  aestheticSwitcher: false,
   // Slides the header away while scrolling down a page and brings it back on scroll up.
   // Default: false
   hideHeaderOnScroll: false,
@@ -48,7 +48,7 @@ const protectedRoutes: ProtectedRoutesConfig = {};
 
 // The look of the whole site: classic | editorial | swiss | aurora | terminal
 // Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
-const aesthetic: AestheticName = "classic";
+const aesthetic: AestheticName = "terminal";
 
 // Fine-tune the aesthetic: anything set here wins over its choices.
 const styleOverrides: Partial<StyleConfig> = {
@@ -66,7 +66,14 @@ const styleOverrides: Partial<StyleConfig> = {
 
 // Reorder, remove or swap home page sections. Leave empty to use the aesthetic's own.
 // Example: [{ type: "hero", variant: "split" }, { type: "work", variant: "index" }]
-const homeSections: HomeSection[] = [];
+const homeSections: HomeSection[] = [
+  { type: "hero", variant: "statement" },
+  { type: "work", variant: "index" },
+  { type: "publications", limit: 4 },
+  { type: "posts", variant: "list", range: [1, 4] },
+  { type: "gallery", variant: "marquee", count: 8 },
+  { type: "newsletter" },
+];
 
 const activeAesthetic: Aesthetic = aesthetics[aesthetic];
 

@@ -83,9 +83,9 @@ const swiss: Aesthetic = {
   },
   fonts: { heading: "interTight", body: "interTight", label: "geistMono", code: "geistMono" },
   vars: {
-    "--font-size-display-multiplier": "1.25",
+    "--font-size-display-multiplier": "1",
   },
-  css: ".font-display { letter-spacing: -0.045em; } .font-label { text-transform: uppercase; letter-spacing: 0.04em; }",
+  css: ".font-display { letter-spacing: -0.02em; } .font-label { text-transform: uppercase; letter-spacing: 0.04em; }",
   background: {
     pattern: {
       mask: { cursor: false, x: 50, y: 0, radius: 200 },
@@ -160,7 +160,10 @@ const terminal: Aesthetic = {
     code: "jetbrainsMono",
   },
   vars: {
-    "--font-size-display-multiplier": "0.8",
+    "--font-size-display-multiplier": "0.85",
+    "--font-size-heading-multiplier": "0.88",
+    "--font-size-body-multiplier": "0.88",
+    "--font-size-label-multiplier": "0.9",
   },
   background: {
     pattern: {
