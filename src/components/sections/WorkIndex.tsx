@@ -7,23 +7,23 @@ interface WorkIndexProps {
 }
 
 export function WorkIndex({ range }: WorkIndexProps) {
-  const projects = getSortedPosts(["src", "app", "work", "projects"], range);
+  const projects = getSortedPosts(["src", "app", "projects", "projects"], range);
   if (projects.length === 0) return null;
 
   return (
     <Column fillWidth gap="16">
-      <SectionHeader title="Selected work" link={{ href: "/projects", label: "All projects" }} />
+      <SectionHeader title="Projects" link={{ href: "/projects", label: "All projects" }} />
       <Column fillWidth as="ol">
         {projects.map((project, index) => {
           const cover = project.metadata.images.find((src) => !src.endsWith(".mp4"));
           const row = (
             <Card
-              href={`/work/${project.slug}`}
+              href={`/projects/${project.slug}`}
               fillWidth
               direction="row"
               vertical="center"
               gap="24"
-              paddingY="24"
+              paddingY="16"
               paddingX="16"
               radius="m"
               background="transparent"
@@ -34,7 +34,7 @@ export function WorkIndex({ range }: WorkIndexProps) {
                 {String(index + 1).padStart(2, "0")}
               </Text>
               <Column flex={1} gap="8">
-                <Text textVariant="heading-strong-xl" wrap="balance">
+                <Text textVariant="heading-default-m" wrap="balance">
                   {project.metadata.title}
                 </Text>
                 {project.metadata.summary && (

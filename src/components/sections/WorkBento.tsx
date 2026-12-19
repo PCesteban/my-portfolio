@@ -8,7 +8,7 @@ interface WorkBentoProps {
 }
 
 export function WorkBento({ range }: WorkBentoProps) {
-  const projects = getSortedPosts(["src", "app", "work", "projects"], range);
+  const projects = getSortedPosts(["src", "app", "projects", "projects"], range);
   if (projects.length === 0) return null;
 
   return (
@@ -28,7 +28,7 @@ export function WorkBento({ range }: WorkBentoProps) {
               style={large ? { gridRow: "span 2" } : undefined}
             >
               <Card
-                href={`/work/${project.slug}`}
+                href={`/projects/${project.slug}`}
                 fill
                 radius="l"
                 overflow="hidden"

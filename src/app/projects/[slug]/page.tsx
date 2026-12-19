@@ -5,6 +5,7 @@ import { getPosts } from "@/utils/utils";
 import { canViewPath } from "@/utils/pageAccessServer";
 import {
   AvatarGroup,
+  Button,
   Column,
   Heading,
   HeadingNav,
@@ -115,6 +116,10 @@ export default async function Project({
     (features.projectNavigation ?? true) && routes["/projects"] !== false
       ? getProjectNeighbours(post.slug)
       : { previous: undefined, next: undefined };
+  const otherProjects = getPosts(["src", "app", "projects", "projects"]).filter(
+    (item) => item.slug !== post.slug,
+  );
+  const isGitHubLink = post.metadata.link?.includes("github.com") ?? false;
 
   return (
     <Row fillWidth>
@@ -152,24 +157,37 @@ export default async function Project({
               <ViewCount slug={post.slug} kind="work" />
             </Row>
             <Heading textVariant="display-strong-m">{post.metadata.title}</Heading>
+            {post.metadata.link && (
+              <Button
+                href={post.metadata.link}
+                variant="secondary"
+                size="s"
+                weight="default"
+                prefixIcon={isGitHubLink ? "github" : undefined}
+                suffixIcon="arrowUpRightFromSquare"
+                label={isGitHubLink ? "View on GitHub" : "View project"}
+              />
+            )}
           </Column>
-          <Row marginBottom="32" horizontal="center">
-            <Row gap="16" vertical="center">
-              {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="s" />}
-              <Text textVariant="label-default-m" onBackground="brand-weak">
-                {post.metadata.team?.map((member, idx) => (
-                  <span key={idx}>
-                    {idx > 0 && (
-                      <Text as="span" onBackground="neutral-weak">
-                        ,{" "}
-                      </Text>
-                    )}
-                    <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
-                  </span>
-                ))}
-              </Text>
+          {post.metadata.team && post.metadata.team.length > 0 && (
+            <Row marginBottom="32" horizontal="center">
+              <Row gap="16" vertical="center">
+                <AvatarGroup reverse avatars={avatars} size="s" />
+                <Text textVariant="label-default-m" onBackground="brand-weak">
+                  {post.metadata.team.map((member, idx) => (
+                    <span key={idx}>
+                      {idx > 0 && (
+                        <Text as="span" onBackground="neutral-weak">
+                          ,{" "}
+                        </Text>
+                      )}
+                      <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
+                    </span>
+                  ))}
+                </Text>
+              </Row>
             </Row>
-          </Row>
+          )}
           {post.metadata.images.length > 0 && (
             <Media
               priority
@@ -206,13 +224,15 @@ export default async function Project({
               </Grid>
             </Column>
           )}
-          <Column fillWidth gap="40" horizontal="center" marginTop="40">
-            <Line maxWidth="40" />
-            <Heading as="h2" textVariant="heading-strong-xl" marginBottom="24">
-              Related projects
-            </Heading>
-            <Projects exclude={[post.slug]} range={[2]} />
-          </Column>
+          {otherProjects.length > 1 && (
+            <Column fillWidth gap="40" horizontal="center" marginTop="40">
+              <Line maxWidth="40" />
+              <Heading as="h2" textVariant="heading-strong-xl" marginBottom="24">
+                Related projects
+              </Heading>
+              <Projects exclude={[post.slug]} range={[1, 2]} />
+            </Column>
+          )}
           {(previous || next) && (
             <Column
               as="nav"

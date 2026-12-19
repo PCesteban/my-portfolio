@@ -1,0 +1,30 @@
+---
+title: "Engineered Learning Problems on Noisy Quantum Processors"
+publishedAt: "2026-10-30"
+summary: "Projected quantum kernels on noisy IQM processors (up to 45 qubits) outperforming classical baselines on engineered classification tasks, with reproducible notebooks and Zenodo data."
+link: "https://github.com/PCesteban/pqk-engineered-learning"
+---
+
+## Overview
+
+Companion data and verification repository for **Engineered Learning Problems on Noisy Quantum Processors** ([arXiv:2610.41848](https://arxiv.org/abs/2610.41848)), investigating engineered classification tasks with projected quantum kernels (PQKs) executed on superconducting IQM hardware (Garnet and Emerald) at 15, 30, and 45 qubits.
+
+## Key Results
+
+- Reproducible performance gaps between projected quantum kernels and classical baselines across multiple QPUs.
+- Evaluation of error mitigation techniques (ZNE, REM, and APT) and how they affect both hardware accuracy and classical hardness.
+
+## Reproducibility & Data
+
+Running `reproduce.ipynb` with the Zenodo dataset (`data.zip`) verifies SHA-256 checksums via `MANIFEST.csv`, rebuilds the paper's main tables and figures, and recomputes a subset of accuracies from the released features to within `0.001`.
+
+```bash
+pip install -r requirements.txt
+jupyter notebook reproduce.ipynb
+```
+
+## Links
+
+- **GitHub:** [PCesteban/pqk-engineered-learning](https://github.com/PCesteban/pqk-engineered-learning)
+- **Paper:** [arXiv:2610.41848](https://arxiv.org/abs/2610.41848)
+- **Dataset:** [doi:10.5281/zenodo.24394890](https://doi.org/10.5281/zenodo.24394890)
