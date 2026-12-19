@@ -72,14 +72,14 @@ export default function Blog() {
           }}
         />
         <Icon name="book" size="xl" onBackground="brand-weak" />
-        <Heading variant="display-strong-l" align="center">
+        <Heading textVariant="display-strong-l" align="center">
           Still thinking what to write here...
         </Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-l" onBackground="neutral-weak" align="center">
           Probably something about quantum computing, physics, or why my code works but I don't
           know why.
         </Text>
-        <Text variant="body-default-m" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-m" onBackground="neutral-weak" align="center">
           Check back soon!
         </Text>
       </Column>

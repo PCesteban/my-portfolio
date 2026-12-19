@@ -145,6 +145,7 @@ export default async function RootLayout({
       </head>
       <Providers locale={person.locale ?? "en"}>
         <Column
+          suppressHydrationWarning
           as="body"
           background="page"
           fillWidth

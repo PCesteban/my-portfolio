@@ -38,17 +38,17 @@ export default function Activities() {
         }}
       />
       <Column horizontal="center" gap="m">
-        <Heading variant="display-strong-l" align="center">
+        <Heading textVariant="display-strong-l" align="center">
           {activities.label}
         </Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-l" onBackground="neutral-weak" align="center">
           Competitions, certifications, and open source contributions
         </Text>
       </Column>
 
       {activities.openSource.display && (
         <Column fillWidth gap="m">
-          <Heading as="h2" variant="display-strong-s">
+          <Heading as="h2" textVariant="display-strong-s">
             {activities.openSource.title}
           </Heading>
           <Column fillWidth gap="l">
@@ -65,14 +65,14 @@ export default function Activities() {
                 <Row fillWidth horizontal="between" vertical="center" gap="m">
                   {item.link ? (
                     <SmartLink href={item.link}>
-                      <Text variant="heading-strong-l">{item.title}</Text>
+                      <Text textVariant="heading-strong-l">{item.title}</Text>
                     </SmartLink>
                   ) : (
-                    <Text variant="heading-strong-l">{item.title}</Text>
+                    <Text textVariant="heading-strong-l">{item.title}</Text>
                   )}
                   <Tag size="m">{item.year}</Tag>
                 </Row>
-                <Text variant="body-default-m" onBackground="neutral-weak">
+                <Text textVariant="body-default-m" onBackground="neutral-weak">
                   {item.description}
                 </Text>
               </Column>
@@ -83,7 +83,7 @@ export default function Activities() {
 
       {activities.competitions.display && (
         <Column fillWidth gap="m">
-          <Heading as="h2" variant="display-strong-s">
+          <Heading as="h2" textVariant="display-strong-s">
             {activities.competitions.title}
           </Heading>
           <Column fillWidth gap="m">
@@ -99,8 +99,8 @@ export default function Activities() {
                 radius="m"
               >
                 <Column gap="4">
-                  <Text variant="heading-strong-m">{item.name}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="heading-strong-m">{item.name}</Text>
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {item.organizer}
                   </Text>
                 </Column>
@@ -113,7 +113,7 @@ export default function Activities() {
 
       {activities.certifications.display && (
         <Column fillWidth gap="m">
-          <Heading as="h2" variant="display-strong-s">
+          <Heading as="h2" textVariant="display-strong-s">
             {activities.certifications.title}
           </Heading>
           <Column fillWidth gap="m">
@@ -129,8 +129,8 @@ export default function Activities() {
                 radius="m"
               >
                 <Column gap="4">
-                  <Text variant="heading-strong-m">{item.name}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="heading-strong-m">{item.name}</Text>
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {item.issuer}
                   </Text>
                 </Column>

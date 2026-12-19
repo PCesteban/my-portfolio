@@ -34,16 +34,16 @@ export default function Music() {
         }}
       />
       <Column horizontal="center" gap="m">
-        <Heading variant="display-strong-l" align="center">
+        <Heading textVariant="display-strong-l" align="center">
           Music
         </Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-l" onBackground="neutral-weak" align="center">
           What I listen to while debugging quantum circuits
         </Text>
       </Column>
 
       <Column fillWidth gap="m">
-        <Heading as="h2" variant="heading-strong-l">
+        <Heading as="h2" textVariant="heading-strong-l">
           My Playlist
         </Heading>
         <iframe
@@ -59,7 +59,7 @@ export default function Music() {
       </Column>
 
       <Column horizontal="center" gap="s" paddingTop="xl">
-        <Text variant="body-default-m" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-m" onBackground="neutral-weak" align="center">
           Original music projects coming soon...
         </Text>
       </Column>
