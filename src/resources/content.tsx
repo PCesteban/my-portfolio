@@ -244,7 +244,7 @@ const about: About = {
       {
         title: "Machine Learning & AI",
         description: (
-          <>Building and deploying ML models for classification, NLP, and cybersecurity applications.</>
+          <>Classical machine learning, differentiable computing, and baselines for QML research.</>
         ),
         tags: [
           { name: "Python" },
