@@ -93,7 +93,7 @@ const footer: Footer = {
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/images/og/ket.jpg",
   label: "Home",
   title: `${person.name} – Quantum Learning Theory | Mathematical Physics`,
   description: `Portfolio of ${person.name}, ${person.role}`,
