@@ -188,19 +188,19 @@ export const Footer = () => {
           align: "center",
         }}
       >
-        <Text textVariant="body-default-s" onBackground="neutral-strong">
-          <Text onBackground="neutral-weak">© {currentYear} /</Text>
-          <Text
-            style={{ paddingRight: "var(--static-space-4)", paddingLeft: "var(--static-space-4)" }}
-          >
-            {person.name}
-          </Text>
-          <Text onBackground="neutral-weak">
-            {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
-            / Build your portfolio with{" "}
-            <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
-          </Text>
-        </Text>
+        <Row
+          gap="8"
+          vertical="center"
+          horizontal="center"
+          textVariant="body-default-s"
+          onBackground="neutral-weak"
+        >
+          <Text>© {currentYear} /</Text>
+          <Text onBackground="brand-weak">|ψ⟩</Text>
+          <Text aria-hidden>·</Text>
+          {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
+          <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
+        </Row>
         {!columns && (
           <Row gap="16">
             {social.map(
