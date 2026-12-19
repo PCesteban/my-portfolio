@@ -10,7 +10,7 @@ import {
   StatusIndicator,
   Text,
 } from "@once-ui-system/core";
-import { about, home, person, publications, routes, social } from "@/resources";
+import { about, home, person, routes, social } from "@/resources";
 
 export function HeroStatement() {
   const essentialSocial = social.filter((item) => item.essential && item.link);
@@ -57,17 +57,6 @@ export function HeroStatement() {
             {routes["/about"] && (
               <Button href={about.path} variant="secondary" size="s" weight="default" arrowIcon>
                 About
-              </Button>
-            )}
-            {routes["/publications"] && (
-              <Button
-                href={publications.path}
-                variant="secondary"
-                size="s"
-                weight="default"
-                arrowIcon
-              >
-                Publications
               </Button>
             )}
             {essentialSocial.length > 0 && (
