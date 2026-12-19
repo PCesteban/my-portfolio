@@ -476,13 +476,15 @@ export interface Publications extends BasePageConfig {
     /** Publication title */
     title: string;
     /** Type of publication */
-    type: "book-chapter" | "conference" | "journal";
+    type: "preprint" | "book-chapter" | "conference" | "journal";
     /** Publication venue (journal, conference, or publisher) */
     venue: string;
     /** Publication year */
     year: string;
-    /** DOI link (optional) */
+    /** DOI or preprint link (optional) */
     doi?: string;
+    /** Companion code repository link (optional) */
+    code?: string;
     /** List of authors */
     authors: string[];
   }>;

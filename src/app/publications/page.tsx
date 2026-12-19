@@ -1,54 +1,41 @@
-import {
-  Column,
-  Heading,
-  Text,
-  Meta,
-  Schema,
-  Row,
-  SmartLink,
-  Tag,
-} from "@once-ui-system/core";
+import { Column, Heading, Meta, Row, Schema, SmartLink, Tag, Text } from "@once-ui-system/core";
+import { notFound } from "next/navigation";
 import { baseURL, person, publications } from "@/resources";
+import { isRouteEnabled } from "@/utils/routes";
+import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
-  return Meta.generate({
+  const metadata = Meta.generate({
     title: publications.title,
     description: publications.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(publications.title)}`,
     path: publications.path,
+    alternates: canonicalAlternates(publications.path),
   });
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
-function getPublicationTypeLabel(type: "book-chapter" | "conference" | "journal"): string {
+function getPublicationTypeLabel(
+  type: "preprint" | "book-chapter" | "conference" | "journal",
+): string {
   switch (type) {
+    case "preprint":
+      return "Preprint";
     case "book-chapter":
       return "Book Chapter";
     case "conference":
       return "Conference";
     case "journal":
       return "Journal";
-    default:
-      return type;
-  }
-}
-
-function getPublicationTypeColor(type: "book-chapter" | "conference" | "journal"): string {
-  switch (type) {
-    case "book-chapter":
-      return "accent";
-    case "conference":
-      return "brand";
-    case "journal":
-      return "success";
-    default:
-      return "neutral";
   }
 }
 
 export default function Publications() {
+  if (!isRouteEnabled("/publications")) notFound();
+
   return (
-    <Column maxWidth="m" paddingTop="24" gap="xl">
+    <Column maxWidth="m" paddingY="12" gap="32">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -62,35 +49,35 @@ export default function Publications() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column horizontal="center" gap="m">
-        <Heading variant="display-strong-l" align="center">
-          Publications
+      <Column gap="8" paddingTop="24">
+        <Heading as="h1" textVariant="display-strong-s">
+          {publications.label}
         </Heading>
-        <Text variant="body-default-l" onBackground="neutral-weak" align="center">
-          Academic publications in quantum computing and machine learning
+        <Text textVariant="body-default-l" onBackground="neutral-weak">
+          Preprints, conference papers, and book chapters
         </Text>
       </Column>
-      <Column fillWidth gap="l" paddingX="l">
-        {publications.items.map((pub, index) => (
+      <Column fillWidth gap="16">
+        {publications.items.map((pub) => (
           <Column
-            key={index}
+            key={pub.doi || pub.title}
             fillWidth
             padding="l"
-            gap="m"
+            gap="12"
             background="surface"
             border="neutral-alpha-weak"
-            radius="l"
+            radius="m"
           >
-            <Row fillWidth horizontal="between" vertical="start" gap="m" wrap>
+            <Row fillWidth horizontal="between" vertical="start" gap="16" wrap>
               <Column flex={1} gap="8">
                 {pub.doi ? (
                   <SmartLink href={pub.doi}>
-                    <Text variant="heading-strong-l">{pub.title}</Text>
+                    <Text textVariant="heading-strong-l">{pub.title}</Text>
                   </SmartLink>
                 ) : (
-                  <Text variant="heading-strong-l">{pub.title}</Text>
+                  <Text textVariant="heading-strong-l">{pub.title}</Text>
                 )}
-                <Text variant="body-default-s" onBackground="neutral-weak">
+                <Text textVariant="body-default-s" onBackground="neutral-weak">
                   {pub.authors.join(", ")}
                 </Text>
               </Column>
@@ -99,15 +86,26 @@ export default function Publications() {
                 <Tag size="m">{getPublicationTypeLabel(pub.type)}</Tag>
               </Row>
             </Row>
-            <Text variant="body-default-m" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {pub.venue}
             </Text>
-            {pub.doi && (
-              <SmartLink href={pub.doi}>
-                <Text variant="label-default-s" onBackground="brand-weak">
-                  View Publication
-                </Text>
-              </SmartLink>
+            {(pub.doi || pub.code) && (
+              <Row gap="16" wrap vertical="center">
+                {pub.doi && (
+                  <SmartLink href={pub.doi} suffixIcon="arrowUpRightFromSquare">
+                    <Text textVariant="label-default-s" onBackground="brand-weak">
+                      View paper
+                    </Text>
+                  </SmartLink>
+                )}
+                {pub.code && (
+                  <SmartLink href={pub.code} suffixIcon="arrowUpRightFromSquare">
+                    <Text textVariant="label-default-s" onBackground="brand-weak">
+                      Code
+                    </Text>
+                  </SmartLink>
+                )}
+              </Row>
             )}
           </Column>
         ))}
