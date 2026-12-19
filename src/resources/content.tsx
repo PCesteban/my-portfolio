@@ -109,8 +109,8 @@ const home: Home = {
       <Text as="span" weight="strong" onBackground="neutral-strong">
         IQM
       </Text>{" "}
-      focused on quantum machine learning and its applications in real world and foundational
-      Physics problems.
+      focused on quantum kernel methods and quantum advantage. See the About page for my broader
+      research interests and background.
     </>
   ),
   ticker: [
@@ -157,9 +157,10 @@ const about: About = {
     description: (
       <>
         I'm a quantum algorithm engineer working on quantum machine learning and its theoretical
-        foundations. Most of my interest goes toward quantum learning theory, complexity and quantum
-        advantage, and how these ideas meet quantum many-body physics and complex systems. Earlier
-        on, I worked on applied quantum ML, including cybersecurity and NLP.
+        foundations, currently with a focus on quantum kernel methods. Most of my interest goes
+        toward quantum learning theory, complexity and quantum advantage, and how these ideas meet
+        quantum many-body physics and complex systems. Earlier on, I worked on applied quantum ML,
+        including cybersecurity and NLP.
       </>
     ),
   },
