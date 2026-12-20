@@ -109,8 +109,8 @@ const home: Home = {
       <Text as="span" weight="strong" onBackground="neutral-strong">
         IQM
       </Text>{" "}
-      focused on quantum kernel methods and quantum advantage. See the About page for my broader
-      research interests and background.
+      working on quantum kernel methods. See the About page for my broader research interests and
+      background.
     </>
   ),
   ticker: [
