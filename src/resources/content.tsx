@@ -109,7 +109,7 @@ const home: Home = {
       <Text as="span" weight="strong" onBackground="neutral-strong">
         IQM
       </Text>{" "}
-      working on quantum kernel methods. See the About page for my broader research interests and
+      working on quantum machine learning, currently focused on quantum kernel methods. See the About page for my broader research interests and
       background.
     </>
   ),
