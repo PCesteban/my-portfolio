@@ -1,11 +1,10 @@
 "use client";
 
-import { Background, Column, Mask, type Opacity, type SpacingToken } from "@once-ui-system/core";
-import { BlobFx, ParticleFx, RevealFx } from "@once-ui-system/fx";
+import { Background, Mask, type Opacity, type SpacingToken } from "@once-ui-system/core";
+import { ParticleFx, RevealFx } from "@once-ui-system/fx";
 import { aesthetics } from "@/resources";
 import type { AestheticBackground as Layer } from "@/types";
 import { useAesthetic } from "./AestheticProvider";
-import { ProEffect } from "./ProEffect";
 
 function Pattern({ pattern }: { pattern: NonNullable<Layer["pattern"]> }) {
   const { mask, gradient, dots, grid, lines } = pattern;
@@ -84,18 +83,11 @@ export function AestheticBackground() {
       aria-hidden
     >
       {pattern && <Pattern pattern={pattern} />}
-      {fx === "blobs" && (
-        // Pulled up by half its height so only the lower half of the glow shows at the top.
-        <Column position="absolute" top="-40vh" left="0" fillWidth height="80vh" opacity={60}>
-          <BlobFx seed={7} style={{ transform: "rotate(180deg)" }} />
-        </Column>
-      )}
       {fx === "particles" && (
         <Mask position="absolute" top="0" left="0" fill x="50%" y="0%" radius="80vh">
           <ParticleFx fill opacity={50} density={60} speed={0.5} color="brand-on-background-weak" />
         </Mask>
       )}
-      <ProEffect name={name} />
     </RevealFx>
   );
 }

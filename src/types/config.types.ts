@@ -19,7 +19,6 @@ export type DisplayConfig = {
   location: boolean;
   time: boolean;
   themeSwitcher: boolean;
-  aestheticSwitcher: boolean;
   /** Slide the header away while scrolling down; it returns on scroll up. Off in the sample. */
   hideHeaderOnScroll: boolean;
 };

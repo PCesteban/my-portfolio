@@ -35,8 +35,6 @@ const display: DisplayConfig = {
   location: false,
   time: false,
   themeSwitcher: true,
-  // Shows a picker that lets visitors try every aesthetic. Enabled temporarily to preview all 5 aesthetics.
-  aestheticSwitcher: false,
   // Slides the header away while scrolling down a page and brings it back on scroll up.
   // Default: false
   hideHeaderOnScroll: false,
@@ -46,8 +44,8 @@ const display: DisplayConfig = {
 // Set password in the .env file, refer to .env.example
 const protectedRoutes: ProtectedRoutesConfig = {};
 
-// The look of the whole site: classic | editorial | swiss | aurora | terminal
-// Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
+// The look of the whole site (see aesthetics.ts).
+// Sets colors, fonts, background and home page layout.
 const aesthetic: AestheticName = "terminal";
 
 // Fine-tune the aesthetic: anything set here wins over its choices.
@@ -65,7 +63,7 @@ const styleOverrides: Partial<StyleConfig> = {
 };
 
 // Reorder, remove or swap home page sections. Leave empty to use the aesthetic's own.
-// Example: [{ type: "hero", variant: "split" }, { type: "work", variant: "index" }]
+// Example: [{ type: "hero", variant: "statement" }, { type: "work", variant: "index" }]
 const homeSections: HomeSection[] = [
   { type: "hero", variant: "statement" },
   { type: "work", variant: "index" },

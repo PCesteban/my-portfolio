@@ -1,7 +1,7 @@
-import { aesthetics, display, fontFamilies, type AestheticName } from "@/resources";
+import { aesthetics, fontFamilies, type AestheticName } from "@/resources";
 
 // One rule per aesthetic, keyed on <html data-aesthetic>: its fonts and extra
-// CSS variables, plus (with the switcher on) hiding home sections it doesn't use.
+// CSS variables.
 function aestheticCss(): string {
   return (Object.keys(aesthetics) as AestheticName[])
     .map((name) => {
@@ -17,12 +17,9 @@ function aestheticCss(): string {
         .map(([property, value]) => `${property}:${value}`)
         .join(";");
       const root = `:root[data-aesthetic="${name}"]`;
-      const hide = display.aestheticSwitcher
-        ? `${root} [data-aesthetic-only]:not([data-aesthetic-only~="${name}"]){display:none !important}`
-        : "";
       // Scope the aesthetic's own rules with CSS nesting under its root selector.
       const extra = css ? `${root}{${css}}` : "";
-      return `${root}{${body}}${extra}${hide}`;
+      return `${root}{${body}}${extra}`;
     })
     .join("\n");
 }
